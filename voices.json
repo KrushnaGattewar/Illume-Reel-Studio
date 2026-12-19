@@ -1,0 +1,11 @@
+{
+  "_note": "Edit this file after you listen to the voices. gender: female | male | unknown. Set verified to true once you have confirmed it by ear.",
+  "default": "parler_rani",
+  "voices": [
+    {"id": "indus",        "label": "Indus", "engine": "indus",  "gender": "unknown", "verified": false},
+    {"id": "parler_rohit", "label": "Rohit",           "engine": "parler", "speaker": "Rohit", "gender": "male",   "verified": false},
+    {"id": "parler_aman",  "label": "Aman",            "engine": "parler", "speaker": "Aman",  "gender": "male",   "verified": false},
+    {"id": "parler_divya", "label": "Divya",           "engine": "parler", "speaker": "Divya", "gender": "female", "verified": false},
+    {"id": "parler_rani",  "label": "Rani",            "engine": "parler", "speaker": "Rani",  "gender": "female", "verified": true}
+  ]
+}

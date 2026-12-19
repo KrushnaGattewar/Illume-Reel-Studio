@@ -1,0 +1,31 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# generated work, previews and outputs
+work/
+work_t/
+voice_previews/
+out/
+*.mp4
+*.mov
+*.wav
+*.m4a
+*.mp3
+last_ffmpeg_command.txt
+
+# models and big downloads (download separately, see SETUP.md)
+indus-pocket-tts/
+models/
+*.safetensors
+*.onnx
+
+# secrets and local settings
+.env
+*.key
+gemini_usage.json
+
+# keep the generated sample music tone used by the tests and demos
+!samples/music.wav

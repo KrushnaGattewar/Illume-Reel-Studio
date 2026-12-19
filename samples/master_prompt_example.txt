@@ -1,0 +1,274 @@
+VIDEO GENERATION PROMPT — EXAMPLE CO
+
+Create a premium, cinematic, high-converting Instagram advertisement for EXAMPLE CO, promoting its custom Restaurant Management & Billing Software.
+
+1. VIDEO SPECIFICATIONS
+
+- Duration: 45 seconds
+- Aspect ratio: 9:16 vertical portrait
+- Resolution: 1080 × 1920
+- Frame rate: 30 FPS
+- Format: MP4
+- Language: English
+- Audio: Full professional voiceover, background music and synchronized sound effects.
+
+2. VISUAL STYLE — FOLLOW THE REFERENCE VIDEO
+
+Use the uploaded reference video as the primary visual and editing inspiration.
+
+Recreate its overall visual language:
+
+- Premium cinematic dark background.
+- Deep black and charcoal surfaces.
+- Warm orange and subtle red glowing highlights.
+- Elegant floating particles and atmospheric lighting.
+- Realistic smartphone and desktop device mockups.
+- Floating restaurant software interfaces.
+- Animated typography with selected keywords highlighted in orange.
+- Smooth zoom-in and zoom-out camera movements.
+- Modern UI transitions and animated interface elements.
+- Minimal but impactful infographic compositions.
+
+The advertisement should look like a professionally produced technology commercial.
+
+Avoid generic corporate templates, PowerPoint-style slideshows and excessive stock footage.
+
+3. BRAND IDENTITY
+
+Brand: EXAMPLE CO
+
+Use a premium technology-oriented identity.
+
+Primary colours:
+
+- Black
+- Charcoal
+- White
+- Warm orange
+- Subtle red accents
+
+Use consistent typography, spacing, lighting and branding.
+
+Do not use the reference video's company name, logo or branding. Use EXAMPLE CO exclusively.
+
+4. SCENE-BY-SCENE VIDEO DIRECTION
+
+SCENE 1 — ATTENTION HOOK (0–5 SEC)
+
+Visual:
+Start with a cinematic dark restaurant environment.
+
+Show:
+
+- Waiters handling orders.
+- Customers sitting at tables.
+- Restaurant staff managing operations.
+- Quick cinematic close-ups.
+
+Transition into large animated typography.
+
+On-screen text:
+
+"RUNNING A RESTAURANT?"
+
+Voiceover:
+"Running a restaurant is more than just serving great food."
+
+SCENE 2 — INTRODUCE THE SOLUTION (5–11 SEC)
+
+Visual:
+A smartphone emerges from the dark background with glowing orange edges.
+
+Show a conceptual restaurant management interface.
+
+Animated icons connect:
+
+- Tables
+- Orders
+- Menu
+- Billing
+
+On-screen text:
+
+"ONE SMART SYSTEM."
+
+"EVERYTHING UNDER CONTROL."
+
+Voiceover:
+"What if your entire restaurant could run through one smart system?"
+
+SCENE 3 — FEATURE SHOWCASE (11–21 SEC)
+
+Create separate fast-paced cinematic sequences.
+
+Feature 1:
+TABLE MANAGEMENT
+
+Show a floating restaurant floor plan with available and occupied tables.
+
+Feature 2:
+ORDER MANAGEMENT
+
+Show animated food orders moving from waiter to kitchen.
+
+Feature 3:
+MENU MANAGEMENT
+
+Show digital menu categories, food items and prices.
+
+Feature 4:
+BILLING & INVOICES
+
+Show a digital bill being generated with itemized pricing and tax calculations.
+
+Feature 5:
+SALES REPORTS
+
+Show animated sales statistics, revenue figures and top-selling dishes.
+
+Use realistic software-inspired UI animations.
+
+On-screen text should appear one feature at a time.
+
+Voiceover:
+"Manage tables, handle orders, organize your menu, generate bills and track your restaurant sales — all from one platform."
+
+SCENE 4 — ACTUAL SOFTWARE SHOWCASE (21–33 SEC)
+
+IMPORTANT: USE THE FIVE UPLOADED SCREENSHOTS.
+
+These are actual screenshots of software developed by EXAMPLE CO.
+
+Display them inside premium laptop, desktop and smartphone mockups.
+
+Screenshot 1:
+Dining Table Management — show table cards, seating capacity and availability status.
+
+Screenshot 2:
+Billing Operations Dashboard — highlight available tables, occupied tables and billing status.
+
+Screenshot 3:
+Menu & Pricing — showcase food categories, item prices and stock availability.
+
+Screenshot 4:
+Actual Tax Invoice — display the original invoice inside a realistic smartphone or document mockup.
+
+Screenshot 5:
+Sales Report — highlight total collections, paid bills, top dishes and daily sales.
+
+CRITICAL SCREENSHOT RULES:
+
+- Use the original uploaded screenshots as image layers.
+- Preserve the original software interface.
+- Never regenerate or redraw the screenshots.
+- Never change text, numbers, prices or UI elements.
+- Do not fabricate additional software features.
+- Keep screenshots sharp and readable.
+- Use subtle camera movements and animated highlights around the screenshots.
+- Show screenshots one after another.
+- Keep the surrounding screen animated with floating labels and motion graphics.
+
+Do not simply fill the entire video with screenshots.
+
+Voiceover:
+"Designed around real restaurant workflows, our software brings table management, billing, menu control and sales tracking together."
+
+SCENE 5 — BENEFITS (33–39 SEC)
+
+Visual:
+Return to the premium dark background.
+
+Three animated orange glowing icons appear sequentially.
+
+Text:
+
+"SAVE TIME"
+
+"SIMPLIFY OPERATIONS"
+
+"MANAGE SMARTER"
+
+Use smooth kinetic typography and elegant light transitions.
+
+Voiceover:
+"Less time managing operations. More time growing your business."
+
+SCENE 6 — BRAND REVEAL & CTA (39–45 SEC)
+
+Visual:
+Create a premium cinematic ending.
+
+Dark background with orange light streaks and floating particles.
+
+Reveal the EXAMPLE CO brand name.
+
+On-screen text:
+
+"YOUR RESTAURANT."
+
+"YOUR WORKFLOW."
+
+"OUR SOFTWARE."
+
+Then display:
+
+"LET'S BUILD SOMETHING SMARTER."
+
+CONTACT:
+hello@example.com
+
+"COMMENT BELOW OR CONTACT US TODAY."
+
+Voiceover:
+"Looking for smarter restaurant software? Let's build it with Example Co. Contact us today or comment below!"
+
+Keep the email visible until the final frame.
+
+5. VOICEOVER AND AUDIO
+
+Use a natural, confident, friendly professional Indian English voice.
+
+Voice characteristics:
+
+- Clear pronunciation.
+- Conversational but persuasive.
+- Professional commercial delivery.
+- Natural pauses.
+- No robotic or exaggerated narration.
+
+Background music:
+
+- Modern cinematic electronic music.
+- Subtle technology-inspired atmosphere.
+- Gradual build-up towards the ending.
+- Keep music below the voiceover.
+
+Sound effects:
+
+- Soft digital clicks.
+- Smooth whooshes.
+- UI notification sounds.
+- Subtle cinematic impact sounds during transitions.
+
+6. EDITING AND QUALITY REQUIREMENTS
+
+- Maintain a consistent visual identity throughout.
+- Use professional motion graphics.
+- Synchronize text animations with narration.
+- Use smooth transitions between scenes.
+- Avoid excessive visual clutter.
+- Keep all important text inside Instagram safe zones.
+- Use correct English spelling.
+- Ensure the final video feels like a premium software company advertisement.
+
+FINAL CREATIVE OBJECTIVE
+
+Create an advertisement that makes restaurant owners interested in using EXAMPLE CO.
+
+The video must communicate three things:
+
+1. We develop practical restaurant management and billing software.
+2. We have actual working software development experience, demonstrated through real screenshots.
+3. We build custom software solutions according to business requirements.
+
+The final advertisement must look cinematic, modern, premium and trustworthy.

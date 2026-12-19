@@ -1,0 +1,8 @@
+{
+  "company": "Example Co",
+  "project_name": "Restaurant Order Manager",
+  "what_it_does": "Web dashboard for a restaurant chain to track orders, inventory and daily sales",
+  "key_features": ["Live order tracking", "Inventory alerts", "One-click daily sales report"],
+  "result": "",
+  "cta": ""
+}
