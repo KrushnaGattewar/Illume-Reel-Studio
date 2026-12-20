@@ -73,7 +73,7 @@ Choose a folder for your projects, for example `D:\` or `C:\Projects`.
 **With Git (recommended):**
 ```powershell
 cd D:\
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git illume-reel-studio
+git clone https://github.com/KrushnaGattewar/Illume-Reel-Studio
 cd illume-reel-studio
 ```
 **Without Git:** on the repository page press the green **Code** button, then **Download ZIP**, extract it, and open
