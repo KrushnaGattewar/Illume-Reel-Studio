@@ -5,8 +5,11 @@ A local studio that turns screenshots, a master prompt, or a clip you already ha
 Script, voice, blur, scene rendering and video assembly all run on your own computer. Google Gemini is an optional
 helper that is off unless you switch it on.
 
-> Nothing is saved between projects, so one installation can serve different companies. Each company's look lives in a
-> **brand kit** (colours, fonts, logo, contact line, music).
+> **What is kept and what is not.** Project content is temporary: there is no project library, and your screenshots,
+> scripts and settings for a reel are not stored as a project. What does persist on your computer is your
+> *configuration*: saved **brand kits** (colours, fonts, logo, contact line, music, voice; one per company), the
+> downloaded models, and a small local Gemini usage counter. One installation can therefore serve different companies:
+> pick a brand kit, make a reel, and nothing about that project is carried into the next one.
 
 MIT licence · Windows-first
 
