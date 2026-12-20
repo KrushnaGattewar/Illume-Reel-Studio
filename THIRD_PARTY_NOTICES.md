@@ -10,8 +10,13 @@ Licences are listed as a convenience and can change: always read the terms at th
 |---|---|---|
 | Qwen3.5-4B (through Ollama) | Local script writing | Apache-2.0 per its Hugging Face model card (checked December 2026) |
 | Indic Parler-TTS (`ai4bharat/indic-parler-tts`) | GPU voices | Check the licence and gating terms on its Hugging Face page before use or redistribution |
-| Indus Pocket TTS | CPU voice | Check the licence where you obtained it; its files are not part of this repository |
+| Indus Pocket TTS ([`Indus-Labs/indus-pocket-tts`](https://huggingface.co/Indus-Labs/indus-pocket-tts)) | CPU voice (Inaya) | Weights: CC-BY-4.0 (attribution required), a derivative of [kyutai/pocket-tts](https://huggingface.co/kyutai/pocket-tts); its scripts: MIT; runtime [kyutai-labs/pocket-tts](https://github.com/kyutai-labs/pocket-tts): MIT. It inherits Kyutai's prohibited-use terms (no impersonation, fraud or deceptive calls). Per its model card, checked December 2026. Its files are not part of this repository |
 | Google Gemini (optional) | Script help, screenshot descriptions | Google's API terms; the free tier may use content to improve Google products, so the studio sends only text or blurred, approved images |
+
+### Attribution
+
+The optional Indus voice is the work of Indus Labs, finetuned from Kyutai's Pocket TTS, and is licensed CC-BY-4.0. If you
+publish audio made with it, credit them as the licence requires.
 
 ## Programs you install separately
 

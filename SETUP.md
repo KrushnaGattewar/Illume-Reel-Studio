@@ -37,11 +37,6 @@ To see your graphics card: press Ctrl+Shift+Esc, open **Performance**, and look 
    ```
    It should print `Python 3.11.x`. If Windows says Python was not found, reinstall and tick the PATH box.
 
-   If you have other versions installed then you can start your venv as
-   ```powershell
-   py -3.11 -m venv .venv
-   ```
-
 ### 2.2 Git (needed to download the project and, later, the Parler voice code)
 1. Download from https://git-scm.com/download/win and install with the default options.
 2. Open a new PowerShell and check: `git --version`
@@ -78,7 +73,7 @@ Choose a folder for your projects, for example `D:\` or `C:\Projects`.
 **With Git (recommended):**
 ```powershell
 cd D:\
-git clone https://github.com/KrushnaGattewar/Illume-Reel-Studio
+git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git illume-reel-studio
 cd illume-reel-studio
 ```
 **Without Git:** on the repository page press the green **Code** button, then **Download ZIP**, extract it, and open
@@ -195,10 +190,29 @@ The first time you use a Parler voice the studio downloads the model (several GB
 ### Part 6B. Indus Pocket TTS (CPU voice, Hindi and Hinglish)
 
 This voice runs on the processor and needs no graphics card. It is not included in this project; you download it
-yourself and follow its own licence (see `THIRD_PARTY_NOTICES.md` for where to find it).
-1. Download the Indus Pocket TTS package from its official page.
-2. Extract it so that you get a folder named **`indus-pocket-tts`** placed **next to `app.py`** (the same level as
-   this project's files), containing `speak.py`, `config.yaml`, a `voices` folder and a `normalizer` folder:
+yourself from Hugging Face: https://huggingface.co/Indus-Labs/indus-pocket-tts
+
+**Licence and use.** Read the model page first. The voice weights are **CC-BY-4.0** (you may use them, including
+commercially, if you give credit to the authors: Indus Labs, derived from Kyutai's Pocket TTS), the scripts are MIT, and
+the model inherits Kyutai's **prohibited-use terms**: do not use it to impersonate anyone, for fraud or deceptive calls,
+or to mislead listeners about whether they are hearing a machine. See `THIRD_PARTY_NOTICES.md`.
+
+1. Install the runtime (with `(.venv)` showing). If you already installed PyTorch with GPU support in Part 6A, **do not**
+   install the CPU-only PyTorch from the model page; the one you have works:
+   ```powershell
+   pip install "pocket-tts @ git+https://github.com/kyutai-labs/pocket-tts@0c2db3b" huggingface_hub
+   ```
+   If you do not have PyTorch at all (no GPU, no Part 6A), install the CPU version first:
+   `pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+   Like Part 6A, this downloads code from GitHub and can look frozen for a few minutes. The model page asks for this
+   exact commit (`0c2db3b`), so keep it.
+2. Download the voice into a folder named **`indus-pocket-tts`** placed **next to `app.py`**. Run this from the project
+   folder:
+   ```powershell
+   hf download Indus-Labs/indus-pocket-tts --local-dir indus-pocket-tts
+   ```
+   (If `hf` is not found, use `huggingface-cli download Indus-Labs/indus-pocket-tts --local-dir indus-pocket-tts`.)
+   You should get:
    ```
    illume-reel-studio\
      app.py
@@ -208,14 +222,11 @@ yourself and follow its own licence (see `THIRD_PARTY_NOTICES.md` for where to f
        voices\ ...
        normalizer\ ...
    ```
-3. Install the Python packages that package asks for (see the README or requirements file inside the
-   `indus-pocket-tts` folder), with the environment active, for example `pip install -r indus-pocket-tts\requirements.txt`
-   if that file exists.
-4. Test it from the project folder:
+3. Test it from the project folder:
    ```powershell
    python indus-pocket-tts\speak.py "नमस्ते, यह एक टेस्ट है।" test.wav --int8
    ```
-   A file `test.wav` should appear. (Delete it afterwards.)
+   A file `test.wav` should appear. (Delete it afterwards.) The first run is slower while the model loads.
 
 If your Indus folder lives somewhere else, set its location once: `setx INDUS_DIR "D:\path\to\indus-pocket-tts"`,
 then close and reopen PowerShell.
