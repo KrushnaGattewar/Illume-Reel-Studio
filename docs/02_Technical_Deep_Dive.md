@@ -9,7 +9,7 @@
 - **Local first.** Script, voice, blur, scene rendering and video assembly run on the user's laptop (ASUS ROG Strix G16, i7-13650HX, RTX 4050 6 GB, 16 GB RAM, Windows). Project root is the folder with `app.py`, the package is `reelstudio/`, the virtual environment is `.venv`.
 - **Gemini is optional.** Free tier, small token budget, off unless used, always falls back to the local model.
 - **Privacy.** Gemini only ever receives blurred, user-approved images, or text. Blur runs first and locally. The user approves before anything is sent. Keys are set in the `GEMINI_API_KEY` environment variable and never pasted into chat or the UI.
-- **No saving between projects.** The studio is stateless by design (a project library was explicitly rejected) because it is used for different organizations. Only temporary work folders, voice previews and a local Gemini usage counter exist on disk.
+- **Projects are temporary; configuration persists.** There is no project library (it was deliberately left out because the studio is used for different organizations), so the content of a reel (screenshots, script, plan) is never stored as a project. Temporary work folders and voice previews are scratch files. What does persist: brand kits (`brandkits/<slug>/brand.json` plus copied fonts and logo), downloaded models, environment settings such as `GEMINI_API_KEY`, and a local Gemini usage counter (a count only, no content).
 - **Truthful scripts.** The script may use only what the project card or prompt contains. Numbers that do not appear in the source are rejected.
 - **Original pixels.** Screenshots are never redrawn or resized destructively. Zoom and framing are display transforms only.
 
@@ -28,7 +28,7 @@
 | Imaging / audio | Pillow, NumPy, soundfile |
 | HTTP | requests |
 | GPU | PyTorch cu128 |
-| Tests | pytest (31 tests) |
+| Tests | pytest (35 tests) |
 
 ## 3. Models: how each one is used
 
@@ -139,7 +139,7 @@ on Windows).
 ├─ indus-pocket-tts\      Indus model and speak.py (separate download)
 ├─ assets\logo_default.png
 ├─ samples\               fake screenshots, card.json, music.wav, example prompt and sections
-├─ tests\                 31 tests
+├─ tests\                 35 tests
 └─ reelstudio\
    ├─ config.py           Settings, Brand, LANG_RULES, DEFAULT_CTA, roles
    ├─ schema.py           Project / Shot data classes
@@ -192,7 +192,7 @@ on Windows).
 
 ## 9. Testing
 
-`pytest` runs 31 tests: fit engine, voices registry, clip mode, Gemini client (stubbed), bound script, planner, composer, sound effects. A `--mock` mode (MockLLM, MockTTS) lets the whole dashboard and all CLIs run without any model, which was used for end-to-end browser tests with Playwright.
+`pytest` runs 35 tests: fit engine, voices registry, clip mode, Gemini client (stubbed), bound script, planner, composer, sound effects, brand kits. A `--mock` mode (MockLLM, MockTTS) lets the whole dashboard and all CLIs run without any model, which was used for end-to-end browser tests with Playwright.
 
 ## 10. Problem history (and fixes)
 
