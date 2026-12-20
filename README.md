@@ -10,6 +10,11 @@ helper that is off unless you switch it on.
 
 MIT licence · Windows-first
 
+![Illume Reel Studio dashboard](docs/images/studio.png)
+
+**Sample reel:** [Watch an example (Google Drive)](https://drive.google.com/file/d/18tizyqZP_eAuWs_G9gQRqar9qSaq1Gca/view?usp=sharing)
+
+
 ---
 
 ## What it can do
