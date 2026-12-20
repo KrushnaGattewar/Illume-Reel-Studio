@@ -37,6 +37,11 @@ To see your graphics card: press Ctrl+Shift+Esc, open **Performance**, and look 
    ```
    It should print `Python 3.11.x`. If Windows says Python was not found, reinstall and tick the PATH box.
 
+   If you have other versions installed then you can start your venv as
+   ```powershell
+   py -3.11 -m venv .venv
+   ```
+
 ### 2.2 Git (needed to download the project and, later, the Parler voice code)
 1. Download from https://git-scm.com/download/win and install with the default options.
 2. Open a new PowerShell and check: `git --version`
@@ -73,7 +78,7 @@ Choose a folder for your projects, for example `D:\` or `C:\Projects`.
 **With Git (recommended):**
 ```powershell
 cd D:\
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git illume-reel-studio
+git clone https://github.com/KrushnaGattewar/Illume-Reel-Studio
 cd illume-reel-studio
 ```
 **Without Git:** on the repository page press the green **Code** button, then **Download ZIP**, extract it, and open
