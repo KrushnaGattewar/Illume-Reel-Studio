@@ -4,7 +4,7 @@
 
 ## 1. What it is
 
-Illume Reel Studio is a local tool for Windows that makes promotional **9:16 Instagram reels** (1080×1920, 30 fps) for any company or project. It was developed and tested on one laptop (ASUS ROG Strix G16: i7-13650HX, RTX 4050 6 GB, 16 GB RAM). Nothing is saved between projects, so it can be used for different organizations. The main work happens on your own computer; Google's Gemini is an optional extra that stays off unless you switch it on.
+Illume Reel Studio is a local tool for Windows that makes promotional **9:16 Instagram reels** (1080×1920, 30 fps) for any company or project. It was developed and tested on one laptop (ASUS ROG Strix G16: i7-13650HX, RTX 4050 6 GB, 16 GB RAM). There is no project library: the content of a reel is temporary, while brand kits and configuration are kept, so it can be used for different organizations. The main work happens on your own computer; Google's Gemini is an optional extra that stays off unless you switch it on.
 
 You open it in your browser (`http://127.0.0.1:7860`) through `run_app.bat` or a desktop shortcut.
 
@@ -40,7 +40,7 @@ You open it in your browser (`http://127.0.0.1:7860`) through `run_app.bat` or a
 - Nothing is sent to Gemini unless you tick the box. Only **blurred, approved** images can ever be sent.
 
 **Gemini helper (optional, free tier)**
-- Reads a free-form master prompt; describes blurred screenshots; reads on-screen text of a clip; polishes and shortens script lines.
+- Reads a free-form master prompt; describes blurred screenshots; reads on-screen text of a clip (from blurred, approved frames); polishes and shortens script lines.
 - If Gemini is busy, out of quota or offline, the studio uses the local model instead.
 - A **Gemini connection** check and a usage counter are on the page.
 

@@ -28,7 +28,7 @@
 | Imaging / audio | Pillow, NumPy, soundfile |
 | HTTP | requests |
 | GPU | PyTorch cu128 |
-| Tests | pytest (35 tests) |
+| Tests | pytest (37 tests) |
 
 ## 3. Models: how each one is used
 
@@ -50,7 +50,7 @@
 - **Uses (all opt-in):**
   1. Read a free-form master prompt into a scene plan (text only).
   2. Describe blurred screenshots in caption style, one line per screenshot (images, only after approval).
-  3. Read the on-screen text of a premade clip from one frame per section (images, only after approval).
+  3. Read the on-screen text of a premade clip from one frame per section. Each frame is taken at 720 px (`frame_at`), blurred locally with the same OCR blur as screenshots, shown to the user, and sent only after approval; the plain frames are deleted after blurring. The approval is tied to the section times, so changing the sections requires blurring again.
   4. Write, shorten and rewrite script lines via `GeminiLLM` (text only, compact prompts, retry once with feedback).
 - **Hybrid wrapper.** `HybridLLM(GeminiLLM, OllamaLLM)` tries Gemini first. After a hard failure (`nokey`, `auth`, `quota`, `network`, `busy`, `model`) it stops using Gemini for the rest of that run and uses the local model. A dashboard checkbox ("Let Gemini polish the script") switches it on through `get_llm()`.
 
@@ -139,7 +139,7 @@ on Windows).
 ├─ indus-pocket-tts\      Indus model and speak.py (separate download)
 ├─ assets\logo_default.png
 ├─ samples\               fake screenshots, card.json, music.wav, example prompt and sections
-├─ tests\                 35 tests
+├─ tests\                 37 tests
 └─ reelstudio\
    ├─ config.py           Settings, Brand, LANG_RULES, DEFAULT_CTA, roles
    ├─ schema.py           Project / Shot data classes
@@ -192,7 +192,7 @@ on Windows).
 
 ## 9. Testing
 
-`pytest` runs 35 tests: fit engine, voices registry, clip mode, Gemini client (stubbed), bound script, planner, composer, sound effects, brand kits. A `--mock` mode (MockLLM, MockTTS) lets the whole dashboard and all CLIs run without any model, which was used for end-to-end browser tests with Playwright.
+`pytest` runs 37 tests: fit engine, voices registry, clip mode, Gemini client (stubbed), bound script, planner, composer, sound effects, brand kits, clip-mode privacy (only blurred, approved frames are sent). A `--mock` mode (MockLLM, MockTTS) lets the whole dashboard and all CLIs run without any model, which was used for end-to-end browser tests with Playwright.
 
 ## 10. Problem history (and fixes)
 

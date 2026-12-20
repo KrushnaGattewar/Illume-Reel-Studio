@@ -6,13 +6,14 @@ One page, three steps: (1) pick what to make and add the content, (2) choose voi
 import argparse
 import os
 import queue
+import shutil
 import threading
 import time
 from pathlib import Path
 
 import gradio as gr
 
-from reelstudio.clipmode import ClipProject, Section, probe, propose_sections, run_clip, sample_frames, write_script as clip_write_script
+from reelstudio.clipmode import ClipProject, Section, frame_at, probe, propose_sections, run_clip, sample_frames, write_script as clip_write_script
 from reelstudio.brandkit import BrandKit, list_kits, load_kit, save_kit
 from reelstudio.config import Brand, Settings
 from reelstudio import blur as blurtool
@@ -424,29 +425,51 @@ def gem_check(real, req_limit, tok_limit):
     return key, head, usage
 
 
-def clip_frames_to_send(st, table):
-    """The exact frames that would go to Gemini, so the person can look before approving."""
+def _clip_key(table):
+    """Identifies the section times the blurred frames were made for."""
+    return [[round(float(r[0]), 2), round(float(r[1]), 2)] for r in (table or [])]
+
+
+def clip_blur_frames(st, table, words):
+    """Take one frame per section, blur sensitive text on this computer, and show the result. Only these blurred
+    frames can be sent to Gemini; the plain frames never leave the computer."""
     if not st:
         raise gr.Error("Analyse the clip first.")
-    frames = sorted((Path(st["work"]) / "frames").glob("f_*.png"))
-    out = []
-    for i, row in enumerate(table or []):
-        a, b = float(row[0]), float(row[1])
-        t = a + 0.75 * (b - a)
-        if frames:
-            out.append((str(frames[min(len(frames) - 1, max(0, int(t)))]), f"Section {i + 1}  ({a:.1f}-{b:.1f}s)"))
-    return out
+    if not table:
+        raise gr.Error("There are no sections yet.")
+    hide = [w.strip() for w in (words or "").replace(",", "\n").splitlines() if w.strip()]
+    work = Path(st["work"]) / "send"
+    shutil.rmtree(work, ignore_errors=True)
+    raw = []
+    try:
+        for i, row in enumerate(table, 1):
+            a, b = float(row[0]), float(row[1])
+            t = min(a + 0.75 * (b - a), max(0.0, st["duration"] - 0.1))
+            raw.append(str(frame_at(st["video"], t, work / "raw" / f"s_{i:02d}.png")))
+        outs, reasons = blurtool.blur_all(raw, work / "blurred", hide)
+    except RuntimeError as e:
+        raise gr.Error(str(e))
+    for p in raw:                                    # the plain frames are not needed any more
+        Path(p).unlink(missing_ok=True)
+    rep = "\n".join(f"Section {i + 1}: " + (", ".join(r) if r else "nothing found") for i, r in enumerate(reasons))
+    rep += ("\n\nThe blur finds emails, phone numbers, long numbers and the words you listed. It does not hide faces, "
+            "logos or pictures. Look at every frame, and do not approve if anything private is visible.")
+    gal = [(o, f"Section {i + 1}  ({float(table[i][0]):.1f}-{float(table[i][1]):.1f}s)") for i, o in enumerate(outs)]
+    st = dict(st, blurred={"key": _clip_key(table), "files": outs})
+    return st, gal, rep, False
 
 
 def clip_read_gemini(st, table, approve):
     if not st:
         raise gr.Error("Analyse the clip first.")
+    bl = st.get("blurred")
+    if not bl or bl["key"] != _clip_key(table):
+        raise gr.Error("Blur first: press 'Blur and show the frames', then check them. Only blurred frames are sent.")
     if not approve:
-        raise gr.Error("Tick the box to approve sending these frames to Gemini.")
+        raise gr.Error("Tick the box to confirm you checked the blurred frames and want to send them to Gemini.")
     secs = [(i + 1, float(r[0]), float(r[1])) for i, r in enumerate(table or [])]
-    frames = sorted((Path(st["work"]) / "frames").glob("f_*.png"))
     try:
-        res = read_clip_text(_gem(), frames, secs)
+        res = read_clip_text(_gem(), [], secs, ready=[Path(f) for f in bl["files"]])
     except GeminiError as e:
         raise gr.Error(f"Gemini could not be used ({e.kind}): {e} You can type the on-screen text yourself.")
     new = [[r[0], r[1], res["sections"].get(i + 1, r[2]) or r[2], r[3]] for i, r in enumerate(table)]
@@ -616,11 +639,15 @@ def build_ui():
                                           datatype=["number", "number", "str", "str"], col_count=(4, "fixed"),
                                           row_count=(1, "dynamic"), interactive=True, type="array", wrap=True,
                                           label="Sections (edit freely; add or delete rows)")
-                    with gr.Accordion("Optional: let Gemini read the on-screen text (sends small frames to Google)", open=False):
-                        gr.Markdown("Free-tier content may be used by Google. Check the frames and approve only if nothing is private.")
-                        show_btn = gr.Button("Show the frames that would be sent", size="sm")
-                        gallery = gr.Gallery(label="Frames (one per section)", columns=6, height=200)
-                        approve = gr.Checkbox(label="I approve sending these frames to Gemini", value=False)
+                    with gr.Accordion("Optional: let Gemini read the on-screen text (sends blurred frames to Google)", open=False):
+                        gr.Markdown("Free-tier content may be used by Google. Frames are **blurred on this computer first**; "
+                                    "only the blurred copies you see below can be sent. The blur hides emails, phone numbers, "
+                                    "long numbers and any words you list, but **not faces, logos or pictures**, so check every frame.")
+                        chide = gr.Textbox(label="Words to hide (optional, one per line: client names...)", lines=2)
+                        show_btn = gr.Button("Blur and show the frames", size="sm")
+                        cbl_report = gr.Textbox(label="What was blurred", lines=3, interactive=False)
+                        gallery = gr.Gallery(label="Blurred frames (one per section): this is exactly what would be sent", columns=6, height=200)
+                        approve = gr.Checkbox(label="I checked the blurred frames and approve sending them to Gemini", value=False)
                         gread_btn = gr.Button("Read on-screen text with Gemini", size="sm")
                     with gr.Row():
                         chn = gr.Number(label="Section #", value=1, precision=0, scale=1)
@@ -822,7 +849,7 @@ def build_ui():
         greal.click(lambda a, b: gem_check(True, a, b), [rlim, tlim], [gkey, gmsg, gusage])
         grefresh.click(gem_status, [rlim, tlim], [gkey, gusage])
         demo.load(gem_status, [rlim, tlim], [gkey, gusage])
-        show_btn.click(clip_frames_to_send, [cstate, ctable], gallery)
+        show_btn.click(clip_blur_frames, [cstate, ctable, chide], [cstate, gallery, cbl_report, approve])
         gread_btn.click(clip_read_gemini, [cstate, ctable, approve], [cstate, ctable, cstatus, ccap])
         blur_btn.click(blur_run, [images, hide, bl_state], [bl_state, bl_gallery, bl_report, sapprove])
         pload.click(paint_load, [bl_state, pnum], editor)

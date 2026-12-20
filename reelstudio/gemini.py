@@ -218,13 +218,21 @@ def usage_text(c: GeminiClient, req_limit: int = 0, tok_limit: int = 0) -> str:
 
 
 # -------------------------------------------------------------- reading a clip
-def read_clip_text(c: GeminiClient, frames: list[Path], sections: list[tuple[int, float, float]], language_hint: str = "") -> dict:
+def read_clip_text(c: GeminiClient, frames: list[Path], sections: list[tuple[int, float, float]], language_hint: str = "",
+                   ready: list[Path] | None = None) -> dict:
     """One request for the whole clip: the text visible in each section, and whether the clip has captions of its own.
-    `frames` are 1-per-second PNGs named f_001.png (second 0)... `sections` = (id, start, end)."""
+    `ready` (the studio always uses this): one already blurred, user-approved picture per section; these are exactly
+    what is sent. Without it, `frames` are 1-per-second PNGs named f_001.png (second 0)... (used by tests only).
+    `sections` = (id, start, end)."""
     picks = []
-    for sid, a, b in sections:
-        t = a + 0.75 * (b - a)                           # late in the section: animations have finished
-        picks.append((sid, frames[min(len(frames) - 1, max(0, int(t)))]))
+    if ready is not None:
+        if len(ready) != len(sections):
+            raise ValueError("Need exactly one picture per section.")
+        picks = [(sid, Path(f)) for (sid, _a, _b), f in zip(sections, ready)]
+    else:
+        for sid, a, b in sections:
+            t = a + 0.75 * (b - a)                       # late in the section: animations have finished
+            picks.append((sid, frames[min(len(frames) - 1, max(0, int(t)))]))
     prompt = (
         "These are frames from a short promotional video, one per section, in order. For each frame, write the text "
         "that is visible on screen, exactly as shown and in the original language and script (do not translate). "

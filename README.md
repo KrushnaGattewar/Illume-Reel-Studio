@@ -13,11 +13,6 @@ helper that is off unless you switch it on.
 
 MIT licence · Windows-first
 
-![Illume Reel Studio dashboard](docs/images/studio.png)
-
-**Sample reel:** [Watch an example (Google Drive)](https://drive.google.com/file/d/18tizyqZP_eAuWs_G9gQRqar9qSaq1Gca/view?usp=sharing)
-
-
 ---
 
 ## What it can do
@@ -122,7 +117,7 @@ From the terminal: `python make_prompt_reel.py ... --brandkit acme-co`. Only fon
 2. **Add content** on the left: the project card or master prompt, and your screenshots (uploaded once for both
    screenshot-based modes).
 3. **Privacy (recommended):** open "Privacy", press *Blur sensitive info*, check every preview, paint over anything
-   missed. Only blurred copies can ever be sent to Gemini.
+   missed. Only blurred copies can ever be sent to Gemini. The same blur-and-check step exists for clip frames.
 4. **Pick language and voice** in the right panel. Press *Preview voice*.
 5. Press **Write script** (screenshot mode) or **Read the prompt** (prompt mode). Edit any line, press **Hear** to
    listen, **Regenerate** to rewrite one line.
@@ -144,8 +139,12 @@ The script may use **only** what is on the card; numbers that are not on it are 
 ## Privacy and Gemini
 
 - Gemini is **never used** unless you tick a box or press a Gemini button.
-- Free-tier Gemini content may be used by Google and reviewed by people, so the studio sends **only blurred,
-  approved images** (or text), downscaled to save tokens.
+- Free-tier Gemini content may be used by Google and reviewed by people, so the studio sends **only text, or
+  blurred pictures that you have looked at and approved** (screenshots, and one frame per section of a clip),
+  downscaled to save tokens. Plain frames are never sent.
+- **The blur is automatic text detection, not a guarantee.** It hides emails, phone numbers, long numbers and words
+  you list, but not faces, logos or pictures, and OCR can miss text. Check every blurred picture and do not approve
+  if anything private is still visible.
 - If Gemini is busy, out of quota or offline, the studio falls back to the local model automatically.
 - The app counts its own Gemini use (the API does not report remaining quota).
 

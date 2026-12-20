@@ -82,6 +82,18 @@ def sample_frames(video: str, out_dir: Path, fps: float = 1.0, width: int = 320)
     return sorted(out_dir.glob("f_*.png"))
 
 
+def frame_at(video: str, t: float, out_png: Path, width: int = 720) -> Path:
+    """One still frame at time `t` (seconds), larger than the 320 px analysis frames so that text can be read by the
+    local blur tool. Used for the frames that may be sent to Gemini, after they have been blurred."""
+    out_png = Path(out_png).resolve()
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    _ffmpeg(["-ss", f"{max(0.0, t):.2f}", "-i", str(Path(video).resolve()), "-frames:v", "1",
+             "-vf", f"scale={width}:-2", str(out_png)], out_png.parent)
+    if not out_png.exists():
+        raise RuntimeError("Could not take a picture from the clip at that time.")
+    return out_png
+
+
 def propose_sections(frames: list[Path], duration: float, fps: float = 1.0, min_len: float = 2.0,
                      max_sections: int = 12) -> list[Section]:
     """Boundaries where the picture changes most between sampled frames. Always editable by the user."""
